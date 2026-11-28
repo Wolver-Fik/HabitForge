@@ -70,35 +70,6 @@ Recent versions of Chrome, Edge, Firefox and Safari on Android, iOS, macOS, Wind
 
 All data stays in this browser's local storage. There is no account, analytics, tracking or server upload. Backups are explicit JSON exports; deleting site data or using **Wipe** removes everything locally. 
 
-#### Project structure
-
-Mostrar el código
-
-Ocultar código
-
-Descargar diagrama en formato SVG
-
-ASCII
-
-HabitForge/
-├── index.html
-├── css/styles.css
-├── js/i18n.js
-├── js/storage.js
-├── js/demo.js
-├── js/app.js
-├── manifest.webmanifest
-├── sw.js
-├── icons/
-├── favicon.svg
-├── tests/verify.mjs
-├── README.md
-└── LICENSE
-
-Usa el código con precaución.
-
-Copiar el texto del código en el portapapeles.
-
 #### License
 
 [PolyForm Noncommercial License 1.0.0](LICENSE) © 2026 Wolver-Fik. 
@@ -165,35 +136,6 @@ Versiones recientes de Chrome, Edge, Firefox y Safari en Android, iOS, macOS, Wi
 #### Privacidad
 
 Todos los datos permanecen en el almacenamiento local del navegador. No hay cuenta, analítica, seguimiento ni envío a servidores. Las copias son exportaciones JSON explícitas; borrar los datos del sitio o usar **Borrar todo** elimina todo localmente. 
-
-#### Estructura del proyecto
-
-Mostrar el código
-
-Ocultar código
-
-Descargar diagrama en formato SVG
-
-ASCII
-
-HabitForge/
-├── index.html
-├── css/styles.css
-├── js/i18n.js
-├── js/storage.js
-├── js/demo.js
-├── js/app.js
-├── manifest.webmanifest
-├── sw.js
-├── icons/
-├── favicon.svg
-├── tests/verify.mjs
-├── README.md
-└── LICENSE
-
-Usa el código con precaución.
-
-Copiar el texto del código en el portapapeles.
 
 #### Licencia
 
