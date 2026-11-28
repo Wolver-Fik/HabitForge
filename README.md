@@ -54,29 +54,7 @@ HabitForge is an installable progressive web app for building and understanding 
 - Local reminders — notifications are scheduled on your device.
 - JSON backup export/import and a full local wipe.
 - Demo mode with four months of realistic sample history on first launch, including relapses, friction notes and unlocked Forge levels; **Start from scratch** or **Load demo data** in **Your data** switches modes at any time.
-
-### Run locally
-
-Serve the folder over HTTP (service workers and IndexedDB do not work from `file://`):
-
-```sh
-python -m http.server 8000
-# or
-npx serve .
-```
-
-Then open the printed local address (usually `http://localhost:8000`).
-
-### Verify
-
-Static checks need no dependencies:
-
-```sh
-node tests/verify.mjs
-```
-
-They confirm exact translation-key parity across all eight languages, that every literal translation key resolves, the service-worker version and shell integrity, and the new schema/UI hooks.
-
+  
 ### Install
 
 - **Android (Chrome):** menu → **Install app** or **Add to Home screen**.
@@ -160,28 +138,6 @@ HabitForge es una aplicación web progresiva e instalable para crear y comprende
 - Recordatorios locales: las notificaciones se programan en tu dispositivo.
 - Exportación e importación de copias JSON y borrado completo de datos.
 - Modo demo con cuatro meses de historial realista en el primer inicio, con recaídas, motivos registrados y niveles de Forja desbloqueados; **Empezar de cero** o **Cargar datos demo** en **Tus datos** permite cambiar de modo cuando quieras.
-
-### Ejecutar en local
-
-Sirve la carpeta por HTTP (los service workers e IndexedDB no funcionan desde `file://`):
-
-```sh
-python -m http.server 8000
-# o
-npx serve .
-```
-
-Luego abre la dirección local indicada (normalmente `http://localhost:8000`).
-
-### Verificación
-
-Las comprobaciones estáticas no necesitan dependencias:
-
-```sh
-node tests/verify.mjs
-```
-
-Confirman la paridad exacta de claves en los ocho idiomas, que todas las claves usadas existen, la versión del service worker y la integridad del shell, además de los nuevos campos del esquema y las interfaces.
 
 ### Instalación
 
