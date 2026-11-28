@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="anvil" x1="0" y1="244" x2="0" y2="408" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb35c"/>
+      <stop offset="1" stop-color="#ff9e45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="108" fill="#0d1016"/>
+
+  <!-- chain-link arc cradling the forge -->
+  <path d="M196 430 Q276 472 356 430" fill="none" stroke="#34d399" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- anvil: horn, face, waist, base, heel -->
+  <g fill="url(#anvil)">
+    <path d="M68 272 L112 244 L112 300 Z"/>
+    <rect x="108" y="244" width="336" height="54" rx="16"/>
+    <path d="M188 288 H372 L356 370 H196 Z"/>
+    <rect x="164" y="368" width="240" height="40" rx="14"/>
+    <rect x="396" y="384" width="48" height="24" rx="10"/>
+    <circle cx="68" cy="272" r="6"/>
+  </g>
+
+  <!-- struck-face highlight -->
+  <rect x="124" y="250" width="304" height="14" rx="7" fill="#ffe0b2" opacity="0.55"/>
+
+  <!-- rising flame: two overlapping rounded chevrons -->
+  <path d="M172 226 L276 112 L380 226" fill="none" stroke="#ff9e45" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206 232 L276 156 L346 232" fill="none" stroke="#34d399" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ember spark -->
+  <path d="M276 62 L292 78 L276 94 L260 78 Z" fill="#ffe0b2" stroke="#ffe0b2" stroke-width="10" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1016">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="HabitForge — an offline-first habit forge. Build streaks, track targets, and keep every link of the chain.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HabitForge">
+  <meta name="application-name" content="HabitForge">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-TileColor" content="#0d1016">
+  <meta name="msapplication-TileImage" content="./icons/icon-192.png">
+  <title>HabitForge — Forged consistency</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="40" height="40">
+        <div class="brand-copy">
+          <h1>HabitForge</h1>
+          <p class="sub" id="sub"></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="lang">
+          <span class="lang-label" data-i18n="header.language"></span>
+          <select id="locale" aria-label="Language"></select>
+        </label>
+        <button class="btn small quick-toggle" id="quickToggle" type="button" data-a="quickToggle" aria-pressed="false" data-tip="">
+          <span class="quick-icon" aria-hidden="true">⚡</span>
+          <span data-i18n="header.quickView"></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="#today" data-t="today"><span data-i18n="nav.today"></span></a>
+      <a class="tab" href="#progress" data-t="progress"><span data-i18n="nav.progress"></span></a>
+      <a class="tab" href="#habits" data-t="habits"><span data-i18n="nav.habits"></span></a>
+    </nav>
+
+    <div id="demo-banner" class="demo-banner" role="note" hidden>
+      <span class="demo-banner-copy">
+        <strong data-i18n="demo.bannerTitle"></strong>
+        <span data-i18n="demo.bannerBody"></span>
+      </span>
+      <button class="btn small primary" type="button" data-a="demoStop"><span data-i18n="demo.startFresh"></span></button>
+    </div>
+
+    <main id="main">
+      <section id="p-today" aria-label="Today"></section>
+
+      <section id="p-progress" class="stack" hidden>
+        <div class="card heat-card">
+          <div class="chead">
+            <h2 data-i18n="progress.heatmap"></h2>
+            <div class="chead-actions">
+              <div class="seg compact" id="hrange" role="group">
+                <button type="button" data-a="hrange" data-r="year" aria-pressed="true"><span data-i18n="progress.rangeYear"></span></button>
+                <button type="button" data-a="hrange" data-r="quarter" aria-pressed="false"><span data-i18n="progress.rangeQuarter"></span></button>
+              </div>
+              <select id="hfilter" aria-label="Habit to show"></select>
+            </div>
+          </div>
+          <div id="heat"></div>
+          <div class="legend" aria-hidden="true">
+            <span data-i18n="common.less"></span>
+            <span class="c" data-l="0"></span>
+            <span class="c" data-l="1"></span>
+            <span class="c" data-l="2"></span>
+            <span class="c" data-l="3"></span>
+            <span class="c" data-l="4"></span>
+            <span data-i18n="common.more"></span>
+          </div>
+          <div class="hd" id="hdetail"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead">
+            <h2 data-i18n="progress.compliance"></h2>
+            <div class="seg" id="cmode" role="group">
+              <button type="button" data-a="mode" data-m="week" aria-pressed="true"><span data-i18n="progress.weekly"></span></button>
+              <button type="button" data-a="mode" data-m="month" aria-pressed="false"><span data-i18n="progress.monthly"></span></button>
+              <button type="button" data-a="mode" data-m="all" aria-pressed="false"><span data-i18n="progress.allTime"></span></button>
+            </div>
+          </div>
+          <div id="cbody"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead">
+            <h2 data-i18n="progress.weekday"></h2>
+            <span class="help" data-i18n="progress.last12"></span>
+          </div>
+          <div id="wdbody"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead">
+            <h2 data-i18n="progress.insightsTitle"></h2>
+            <span class="help" data-i18n="progress.insightsHint"></span>
+          </div>
+          <div id="ibody"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead">
+            <h2 data-i18n="progress.perHabit"></h2>
+            <span class="help"><span data-i18n="progress.streakAnd30"></span> · <span data-i18n="calendar.habitHint"></span></span>
+          </div>
+          <div id="pbody"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><h2 data-i18n="progress.frictionTitle"></h2></div>
+          <div id="frbody"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead">
+            <h2 data-i18n="progress.report"></h2>
+            <div class="chead-actions">
+              <div class="seg compact" id="rmode" role="group">
+                <button type="button" data-a="rmode" data-r="month" aria-pressed="true"><span data-i18n="progress.reportMonth"></span></button>
+                <button type="button" data-a="rmode" data-r="year" aria-pressed="false"><span data-i18n="progress.reportYear"></span></button>
+              </div>
+              <button class="btn small" type="button" data-a="reportCopy"><span data-i18n="progress.copyReport"></span></button>
+              <button class="btn small" type="button" data-a="reportDownload"><span data-i18n="progress.downloadReport"></span></button>
+            </div>
+          </div>
+          <div id="rbody"></div>
+        </div>
+      </section>
+
+      <section id="p-habits" class="stack" hidden>
+        <form class="card" id="hform" autocomplete="off" novalidate>
+          <div class="chead"><h2 id="ftitle" data-i18n="habits.newHabit"></h2></div>
+
+          <div class="field">
+            <span class="lab" data-i18n="habits.type"></span>
+            <div class="seg" id="htype" role="group">
+              <button type="button" data-a="htype" data-v="check" aria-pressed="true"><span data-i18n="habits.typeCheck"></span></button>
+              <button type="button" data-a="htype" data-v="count" aria-pressed="false"><span data-i18n="habits.typeCount"></span></button>
+              <button type="button" data-a="htype" data-v="avoid" aria-pressed="false"><span data-i18n="habits.typeAvoid"></span></button>
+            </div>
+            <small class="help" id="avoidhelp" data-i18n="habits.avoidHint" hidden></small>
+            <div class="avoid-quick" id="avoidTpl" hidden>
+              <span class="lab" data-i18n="habits.avoidQuickTitle"></span>
+              <div class="avoid-quick-list" id="avoidTplList"></div>
+            </div>
+            <div class="form-grid target-row" id="targetrow" hidden>
+              <div>
+                <label class="lab" for="htarget" data-i18n="habits.target"></label>
+                <input type="number" id="htarget" min="1" max="9999" step="1" value="1" inputmode="numeric" data-a="htarget">
+              </div>
+              <div>
+                <label class="lab" for="hunit" data-i18n="habits.unit"></label>
+                <input type="text" id="hunit" maxlength="14" data-i18n-placeholder="habits.unitPlaceholder">
+              </div>
+            </div>
+            <div class="rescue-row" id="rescuerow" hidden>
+              <div>
+                <label class="lab" for="hrescue" data-i18n="habits.rescueGoal"></label>
+                <input type="number" id="hrescue" min="1" max="9998" step="1" inputmode="numeric" data-a="hrescue">
+              </div>
+              <small class="help" data-i18n="habits.rescueHint"></small>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="lab" for="hhabit" data-i18n="habits.name"></label>
+              <select id="hhabit"></select>
+              <input type="text" id="hname" maxlength="60" data-i18n-placeholder="habits.customPlaceholder" hidden>
+            </div>
+            <div class="field narrow">
+              <label class="lab" for="hicon" data-i18n="habits.icon"></label>
+              <input type="text" id="hicon" maxlength="4" data-i18n-placeholder="habits.iconPlaceholder" aria-describedby="hiconhelp">
+              <small class="help" id="hiconhelp" data-i18n="habits.icon"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lab" data-i18n="habits.color"></span>
+            <div class="sw" id="swatches" role="radiogroup" aria-label="Color"></div>
+          </div>
+
+          <div class="field">
+            <span class="lab" data-i18n="habits.frequency"></span>
+            <div class="seg" id="freq" role="group">
+              <button type="button" data-a="freq" data-f="daily" aria-pressed="true"><span data-i18n="habits.freqDaily"></span></button>
+              <button type="button" data-a="freq" data-f="specific" aria-pressed="false"><span data-i18n="habits.freqSpecific"></span></button>
+              <button type="button" data-a="freq" data-f="times" aria-pressed="false"><span data-i18n="habits.timesPerWeek"></span></button>
+            </div>
+            <div class="chips" id="daychips" hidden></div>
+            <div class="target-row" id="timesrow" hidden>
+              <label class="lab" for="htimes" data-i18n="habits.timesPerWeek"></label>
+              <input type="number" id="htimes" min="1" max="7" step="1" value="3" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lab" data-i18n="habits.part"></span>
+            <div class="seg" id="parts" role="group"></div>
+          </div>
+
+          <div class="row">
+            <button class="btn primary" id="fsave" type="submit"><span data-i18n="habits.addHabit"></span></button>
+            <button class="btn" id="fsaveTemplate" type="button" data-a="saveTemplate"><span data-i18n="habits.saveTemplate"></span></button>
+            <button class="btn" id="fcancel" type="button" data-a="fcancel" hidden><span data-i18n="common.cancel"></span></button>
+          </div>
+          <p class="err" id="ferr" role="alert" hidden></p>
+        </form>
+
+        <div class="card">
+          <div class="chead">
+            <h2 data-i18n="habits.templates"></h2>
+            <div class="chead-actions">
+              <span class="help" data-i18n="habits.templatesHint"></span>
+              <button class="btn small" id="tplToggle" type="button" data-a="tplToggle" aria-expanded="false" aria-controls="tplPanel" hidden>
+                <span id="tplToggleLabel" data-i18n="habits.templatesShowAll"></span>
+              </button>
+            </div>
+          </div>
+          <div id="tplPanel">
+            <div class="seg compact tpl-filters" id="tplcats" role="group"></div>
+            <div class="tpl-pager" id="tplPager" hidden>
+              <button class="btn small" id="tplPrev" type="button" data-a="tplPrev" aria-controls="templates">
+                <span data-i18n="habits.tplPrevious">‹ Previous</span>
+              </button>
+              <span class="tpl-page" id="tplPage" aria-live="polite">1 / 1</span>
+              <button class="btn small" id="tplNext" type="button" data-a="tplNext" aria-controls="templates">
+                <span data-i18n="habits.tplNext">Next ›</span>
+              </button>
+            </div>
+            <div class="templates" id="templates"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><h2 data-i18n="habits.yourHabits"></h2></div>
+          <div id="hlist"></div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><h2 data-i18n="data.appearance"></h2></div>
+          <div class="field">
+            <span class="lab" data-i18n="data.accent"></span>
+            <div class="seg" id="accents" role="group">
+              <button type="button" data-a="accent" data-v="ember" aria-pressed="true"><span data-i18n="data.accentEmber"></span></button>
+              <button type="button" data-a="accent" data-v="verdant" aria-pressed="false"><span data-i18n="data.accentVerdant"></span></button>
+              <button type="button" data-a="accent" data-v="cobalt" aria-pressed="false"><span data-i18n="data.accentCobalt"></span></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lab" data-i18n="data.notifications"></span>
+            <div class="reminder-row">
+              <button class="btn" id="reminderToggle" type="button" data-a="reminderToggle"><span data-i18n="data.reminderEnable"></span></button>
+              <input type="time" id="reminderTime" aria-label="Reminder time" value="09:00">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chead"><h2 data-i18n="data.title"></h2></div>
+          <p class="help" data-i18n="data.help"></p>
+          <label class="lab" for="bk" data-i18n="data.jsonLabel"></label>
+          <textarea id="bk" spellcheck="false" data-i18n-placeholder="data.jsonPlaceholder"></textarea>
+          <div class="row data-actions">
+            <button class="btn" type="button" data-a="exportFile"><span data-i18n="data.exportFile"></span></button>
+            <button class="btn" type="button" data-a="copyJson"><span data-i18n="data.copyJson"></span></button>
+            <button class="btn" type="button" data-a="importText"><span data-i18n="data.importText"></span></button>
+            <label class="btn filebtn">
+              <span data-i18n="data.importFile"></span>
+              <input class="visually-hidden" type="file" id="importFile" accept="application/json,.json">
+            </label>
+            <button class="btn" type="button" data-a="demoLoad"><span data-i18n="demo.load"></span></button>
+            <button class="btn danger" type="button" data-a="wipe"><span data-i18n="data.wipe"></span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-a="modalClose"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <noscript><p class="noscript">HabitForge needs JavaScript to forge your habits offline.</p></noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
