@@ -88,8 +88,6 @@ All data stays in this browser's local storage. There is no account, analytics, 
 
 ## Español
 
----
-
 ## Resumen
 
 HabitForge es una aplicación web progresiva e instalable para crear y comprender hábitos. Funciona sin conexión, guarda cada registro en tu dispositivo y no pide cuenta ni servidor. 
