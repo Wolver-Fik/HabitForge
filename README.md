@@ -9,8 +9,6 @@
 
 ## English
 
-
-
 ## Overview
 
 HabitForge is an installable progressive web app for building and understanding habits. It works offline, keeps every entry on your device, and asks for no account and no server. 
