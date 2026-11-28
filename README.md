@@ -2,9 +2,6 @@
 
 **A private, offline-first habit tracker that lives in your browser.**
 
-![PWA Ready](https://img.shields.io/badge/PWA-ready-0F766E?style=flat-square)
-![Offline-First](https://img.shields.io/badge/offline--first-yes-6D28D9?style=flat-square)
-![Multi-Language](https://img.shields.io/badge/languages-8-2563EB?style=flat-square)
 ![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-B45309?style=flat-square)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-static%20hosting-181717?style=flat-square&logo=github&logoColor=white)
 
