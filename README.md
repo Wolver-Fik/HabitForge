@@ -1,4 +1,4 @@
-#### HabitForge
+## HabitForge
 
 **A private, offline-first habit tracker that lives in your browser.** 
 
@@ -7,20 +7,24 @@
 
 [English](#english) · [Español](#español) 
 
-#### English
+## English
 
-#### Overview
+---
+
+## Overview
 
 HabitForge is an installable progressive web app for building and understanding habits. It works offline, keeps every entry on your device, and asks for no account and no server. 
 
-#### Offline-first architecture
+## Offline-first architecture
 
 * **IndexedDB persistence** — habits, logs, settings and notes are stored locally and are the single source of truth.
 * **Service Worker** — a cache-first strategy serves the app shell instantly, with or without a connection.
 * **No CDNs** — all scripts, styles, fonts and icons ship with the app; nothing is loaded from a third party at runtime.
 * **Installable** — add it to the home screen on iOS, Android or desktop and launch it like a native app.
 
-#### Features
+---
+
+## Features
 
 **Today** 
 
@@ -54,7 +58,9 @@ HabitForge is an installable progressive web app for building and understanding 
 * JSON backup export/import and a full local wipe.
 * Demo mode with four months of realistic sample history on first launch, including relapses, friction notes, rescue goals and unlocked Forge levels; **Start from scratch** or **Load demo data** in **Your data** switches modes at any time.
 
-#### Install
+---
+
+## Install
 
 * **Android (Chrome):** menu → **Install app** or **Add to Home screen**.
 * **iOS (Safari):** **Share** → **Add to Home Screen**.
@@ -62,32 +68,44 @@ HabitForge is an installable progressive web app for building and understanding 
 
 The app is a static site and can be deployed as-is to GitHub Pages or any HTTPS host. 
 
-#### Browser support
+---
+
+## Browser support
 
 Recent versions of Chrome, Edge, Firefox and Safari on Android, iOS, macOS, Windows and Linux. Installation and offline use require a browser with service-worker and IndexedDB support; private browsing may limit storage. 
 
-#### Privacy
+---
+
+## Privacy
 
 All data stays in this browser's local storage. There is no account, analytics, tracking or server upload. Backups are explicit JSON exports; deleting site data or using **Wipe** removes everything locally. 
 
-#### License
+---
+
+## License
 
 [PolyForm Noncommercial License 1.0.0](LICENSE) © 2026 Wolver-Fik. 
 
-#### Español
+---
 
-#### Resumen
+## Español
+
+---
+
+## Resumen
 
 HabitForge es una aplicación web progresiva e instalable para crear y comprender hábitos. Funciona sin conexión, guarda cada registro en tu dispositivo y no pide cuenta ni servidor. 
 
-#### Arquitectura offline-first
+## Arquitectura offline-first
 
 * **Persistencia en IndexedDB:** hábitos, registros, ajustes y notas se guardan localmente y son la única fuente de verdad.
 * **Service Worker:** una estrategia *cache-first* sirve la aplicación al instante, con o sin conexión.
 * **Sin CDNs:** scripts, estilos, fuentes e iconos se incluyen en la app; nada se carga de terceros en tiempo de ejecución.
 * **Instalable:** agrégala a la pantalla de inicio en iOS, Android o escritorio y ábrela como una app nativa.
 
-#### Funciones
+---
+
+## Funciones
 
 **Hoy** 
 
@@ -121,7 +139,9 @@ HabitForge es una aplicación web progresiva e instalable para crear y comprende
 * Exportación e importación de copias JSON y borrado completo de datos.
 * Modo demo con cuatro meses de historial realista en el primer inicio, con recaídas, motivos registrados, metas de rescate y niveles de Forja desbloqueados; **Empezar de cero** o **Cargar datos demo** en **Tus datos** permite cambiar de modo cuando quieras.
 
-#### Instalación
+---
+
+## Instalación
 
 * **Android (Chrome):** menú → **Instalar aplicación** o **Añadir a la pantalla de inicio**.
 * **iOS (Safari):** **Compartir** → **Añadir a la pantalla de inicio**.
@@ -129,14 +149,20 @@ HabitForge es una aplicación web progresiva e instalable para crear y comprende
 
 Es un sitio estático y puede publicarse tal cual en GitHub Pages o en cualquier alojamiento HTTPS. 
 
-#### Compatibilidad
+---
+
+## Compatibilidad
 
 Versiones recientes de Chrome, Edge, Firefox y Safari en Android, iOS, macOS, Windows y Linux. La instalación y el uso sin conexión requieren un navegador con soporte de service workers e IndexedDB; el modo privado puede limitar el almacenamiento. 
 
-#### Privacidad
+---
+
+## Privacidad
 
 Todos los datos permanecen en el almacenamiento local del navegador. No hay cuenta, analítica, seguimiento ni envío a servidores. Las copias son exportaciones JSON explícitas; borrar los datos del sitio o usar **Borrar todo** elimina todo localmente. 
 
-#### Licencia
+---
+
+## Licencia
 
 [PolyForm Noncommercial License 1.0.0](LICENSE) © 2026 Wolver-Fik.
