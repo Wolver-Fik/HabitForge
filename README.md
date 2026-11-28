@@ -2,8 +2,8 @@
 
 **A private, offline-first habit tracker that lives in your browser.** 
 
-[![License: PolyForm Noncommercial 1.0.0](https://shields.io)](LICENSE)
-[![Live Demo](https://shields.io)](https://wolver-fik.github.io/HabitForge/) 
+[![License: PolyForm Noncommercial 1.0.0](assets/badge-license.svg)](LICENSE)
+[![Live Demo](assets/badge-pages.svg)](https://wolver-fik.github.io/HabitForge/) 
 
 [English](#english) · [Español](#español) 
 
